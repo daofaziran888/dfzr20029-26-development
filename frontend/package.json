@@ -5,9 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vue-tsc --noEmit && vite build",
+    "build": "vue-tsc --noEmit && vite build && node ../scripts/release/sync-manifest.mjs",
+    "build:release": "vue-tsc --noEmit && RELEASE_ID=${RELEASE_ID:-} vite build && node ../scripts/release/sync-manifest.mjs",
     "preview": "vite preview",
-    "typecheck": "vue-tsc --noEmit"
+    "typecheck": "vue-tsc --noEmit",
+    "release:publish": "python3 ../scripts/release/publish.py",
+    "release:serve": "python3 ../scripts/release/serve.py",
+    "release:rollback": "python3 ../scripts/release/rollback.py"
   },
   "dependencies": {
     "vue": "^3.4.21",

@@ -251,3 +251,60 @@ h2 {
     max-height: 90dvh;
   }
 }
+
+/* ===== 发布缓存契约：资源加载状态、办理回执与发起版本标记 ===== */
+.module-state {
+  margin: 48px auto;
+  max-width: 560px;
+  padding: 28px 24px;
+  text-align: center;
+  border: 1px dashed var(--border, #d7dee8);
+  border-radius: 12px;
+  background: #f8fafc;
+  color: var(--muted, #5b6b7f);
+}
+.module-state h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  color: #1f2d3d;
+}
+.module-error {
+  border-color: #f3b4ad;
+  background: #fef6f5;
+}
+.module-error .error-text {
+  margin: 0 0 16px;
+}
+.receipt-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 12px 0 4px;
+  padding: 10px 14px;
+  border: 1px solid #b7e0c8;
+  border-radius: 10px;
+  background: #eefaf2;
+  color: #14532d;
+  font-size: 14px;
+}
+.receipt-banner .receipt-version {
+  color: #166534;
+  font-size: 13px;
+}
+.receipt-banner .receipt-version b {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.receipt-banner .link {
+  margin-left: auto;
+}
+.release-tag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  color: #166554;
+  background: #e7f4f0;
+  border: 1px solid #c4e2d9;
+  border-radius: 999px;
+  padding: 2px 10px;
+  white-space: nowrap;
+}

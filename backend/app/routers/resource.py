@@ -88,6 +88,9 @@ def create_entry(module: str, payload: EntryPayload) -> ActionResult:
     entry, missing = service.create_entry(payload.values)
     if missing:
         return ActionResult(ok=False, message=f"缺少必填字段：{'、'.join(missing)}")
+    if entry is not None and payload.release:
+        # 记录发起版本，使办理回执可与当时的发布清单对应。
+        entry["release"] = str(payload.release)[:64]
     return ActionResult(ok=True, message=f"{service.ENTITY}已登记", entry=entry)
 
 
@@ -95,4 +98,6 @@ def create_entry(module: str, payload: EntryPayload) -> ActionResult:
 def run_action(module: str, entry_id: int, payload: ActionPayload) -> ActionResult:
     service = require_service(module)
     entry, message = service.run_action(entry_id, payload.action.strip())
+    if entry is not None and payload.release:
+        entry["release"] = str(payload.release)[:64]
     return ActionResult(ok=entry is not None, message=message, entry=entry)

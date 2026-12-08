@@ -10,6 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.triage_feature import router as feature_router
 from app.config import settings
+from app.frontend_static import mount_frontend_dist
 from app.routers import ROUTERS
 from app.store import store
 
@@ -40,3 +41,9 @@ def overview() -> dict[str, object]:
 app.include_router(feature_router)
 for module in ROUTERS:
     app.include_router(module.router)
+
+# 最后挂载生产构建的前端（存在 dist 时），并为哈希资源/清单设置缓存契约。
+# 放在所有 /api 路由之后，API 始终优先匹配。
+mounted_dist = mount_frontend_dist(app)
+if mounted_dist is not None:
+    print(f"[release] 前端生产产物已挂载: {mounted_dist}", flush=True)
